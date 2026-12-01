@@ -1,7 +1,6 @@
 ---
 import CookieConsent from '../components/CookieConsent.astro';
 import BansheeWidget from '../components/BansheeWidget.astro';
-import { BLACK_FRIDAY } from '../lib/promo';
 
 interface Props {
   title: string;
@@ -35,20 +34,6 @@ const ogImageUrl = ogImagePath.startsWith('http')
         var theme = localStorage.getItem('owr-theme-preference');
         if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.classList.add(theme);
-      })();
-    </script>
-    <script is:inline define:vars={{ promo: BLACK_FRIDAY }}>
-      (function() {
-        var forced = new URLSearchParams(location.search).get('promo');
-        var now = new Date();
-        var live = now >= new Date(promo.start + 'T00:00:00') && now < new Date(promo.end + 'T00:00:00');
-        if (forced === 'bf' || (live && forced !== 'off')) document.documentElement.dataset.promo = 'bf';
-        try { if (localStorage.getItem('owr-bf-closed')) document.documentElement.dataset.bfClosed = ''; } catch (e) {}
-        document.addEventListener('click', function(e) {
-          if (!e.target.closest || !e.target.closest('[data-bf-close]')) return;
-          try { localStorage.setItem('owr-bf-closed', '1'); } catch (err) {}
-          document.documentElement.dataset.bfClosed = '';
-        });
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

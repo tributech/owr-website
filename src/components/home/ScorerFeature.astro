@@ -107,8 +107,6 @@ const points = [
   const dialog = document.getElementById('scorer-video') as HTMLDialogElement | null;
   const frame = dialog?.querySelector<HTMLElement>('[data-frame]');
   if (dialog && frame && typeof dialog.showModal === 'function') {
-    // Out of any hidden takeover wrapper, so both takeovers can open it.
-    document.body.append(dialog);
     document.querySelectorAll<HTMLAnchorElement>('[data-scorer-watch]').forEach((watch) => watch.addEventListener('click', (e) => {
       e.preventDefault();
       const iframe = document.createElement('iframe');

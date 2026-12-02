@@ -12,6 +12,7 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/sponsor-deck') &&
         !page.includes('/sponsor-contract') &&
+        !page.includes('/brand/') &&
         !page.includes('/become-a-tester'),
     }),
   ],

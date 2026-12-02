@@ -1,0 +1,347 @@
+---
+// Brand / press kit for sponsors and partners. Unlisted: noindex and kept out
+// of the sitemap (see astro.config.mjs). Files live in public/brand/.
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const B = '/brand';
+
+const transparent = [
+  {
+    name: 'White logo',
+    use: 'For dark backgrounds and photos.',
+    preview: `${B}/svg/owr-logo-white.svg`,
+    dark: true,
+    files: [
+      { label: 'SVG', href: `${B}/svg/owr-logo-white.svg` },
+      ...[256, 512, 1024, 2048].map((w) => ({ label: `PNG ${w}`, href: `${B}/png/owr-logo-white-${w}.png` })),
+    ],
+  },
+  {
+    name: 'Dark logo',
+    use: 'For white and light backgrounds.',
+    preview: `${B}/svg/owr-logo-dark.svg`,
+    dark: false,
+    files: [
+      { label: 'SVG', href: `${B}/svg/owr-logo-dark.svg` },
+      ...[256, 512, 1024, 2048].map((w) => ({ label: `PNG ${w}`, href: `${B}/png/owr-logo-dark-${w}.png` })),
+    ],
+  },
+];
+
+const solid = [
+  { name: 'White on black', bg: '#1c1c1c', slug: 'white-on-black' },
+  { name: 'White on red', bg: '#800000', slug: 'white-on-red' },
+  { name: 'Dark on white', bg: '#ffffff', slug: 'dark-on-white' },
+  { name: 'Dark on gold', bg: '#FFD700', slug: 'dark-on-gold' },
+];
+
+const backgrounds = [
+  { name: 'White', style: 'background:#ffffff', logo: 'dark', border: true },
+  { name: 'Light grey', style: 'background:#f3f4f6', logo: 'dark', border: true },
+  { name: 'Gold', style: 'background:#FFD700', logo: 'dark' },
+  { name: 'OWR black', style: 'background:#1c1c1c', logo: 'white' },
+  { name: 'OWR red', style: 'background:#800000', logo: 'white' },
+  { name: 'Photo', style: "background:url('/images/hero/galleries.webp') center/cover", logo: 'white', photo: true },
+];
+
+const sizes = [32, 48, 64, 96, 128, 200];
+
+const colours = [
+  { name: 'OWR Gold', hex: '#FFD700', text: '#1c1c1c', note: 'Primary accent, buttons, highlights' },
+  { name: 'Dark Gold', hex: '#DAA520', text: '#1c1c1c', note: 'Gold on light backgrounds' },
+  { name: 'OWR Red', hex: '#800000', text: '#ffffff', note: 'Secondary accent' },
+  { name: 'OWR Black', hex: '#1C1C1C', text: '#ffffff', note: 'Backgrounds, dark logo' },
+  { name: 'Silver', hex: '#C0C0C0', text: '#1c1c1c', note: 'Secondary text on dark' },
+  { name: 'White', hex: '#FFFFFF', text: '#1c1c1c', note: 'Light logo, text on dark', border: true },
+];
+
+const weights = [
+  { w: 400, label: 'Regular' },
+  { w: 600, label: 'SemiBold' },
+  { w: 700, label: 'Bold' },
+  { w: 900, label: 'Black' },
+];
+---
+
+<Layout
+  title="Brand Assets - Old World Rankings"
+  description="Old World Rankings logos, colours and fonts for sponsors and partners."
+  noindex={true}
+>
+  <Nav />
+
+  <main class="pt-24 pb-20 bg-white dark:bg-gray-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Header -->
+      <header class="mb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-sm font-semibold uppercase tracking-widest text-owr-gold-dark dark:text-owr-gold mb-3">Brand assets</p>
+          <h1 class="text-4xl font-extrabold text-gray-900 dark:text-white mb-4">Old World Rankings logo, colours and fonts</h1>
+          <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Everything you need to feature Old World Rankings on your stream, channel, event pack or website.
+            Grab the whole kit as one zip, or download individual files below.
+          </p>
+        </div>
+        <a
+          href={`${B}/owr-brand-kit.zip`}
+          download
+          class="inline-flex items-center gap-2 shrink-0 rounded-md bg-owr-gold px-6 py-3 font-bold text-owr-black shadow-[0_0_20px_rgba(255,215,0,0.35)] hover:bg-owr-gold-dark transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" /></svg>
+          Download full kit (.zip, 2.7 MB)
+        </a>
+      </header>
+
+      <!-- Transparent logos -->
+      <section class="mb-16">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Logo, transparent background</h2>
+        <p class="text-gray-600 dark:text-gray-400 mb-6">Use these wherever you can. SVG scales to any size; PNGs come in four widths.</p>
+        <div class="grid md:grid-cols-2 gap-6">
+          {transparent.map((l) => (
+            <div class="rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <div class:list={['checker flex items-center justify-center p-10', l.dark ? 'checker-dark' : 'checker-light']}>
+                <img src={l.preview} alt={`Old World Rankings ${l.name.toLowerCase()}`} class="w-56 h-56" />
+              </div>
+              <div class="p-5 bg-gray-50 dark:bg-gray-900">
+                <h3 class="font-bold text-gray-900 dark:text-white">{l.name}</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">{l.use}</p>
+                <div class="flex flex-wrap gap-2">
+                  {l.files.map((f) => (
+                    <a href={f.href} download class="dl-chip">{f.label}</a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Solid backgrounds -->
+      <section class="mb-16">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Logo on a solid background</h2>
+        <p class="text-gray-600 dark:text-gray-400 mb-6">Square, ready to drop into a slide, a social post or a profile picture slot.</p>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          {solid.map((s) => (
+            <div class="rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <img src={`${B}/solid/owr-logo-${s.slug}-1024.png`} alt={`Old World Rankings logo, ${s.name.toLowerCase()}`} class="w-full aspect-square object-cover" loading="lazy" />
+              <div class="p-4 bg-gray-50 dark:bg-gray-900">
+                <h3 class="font-semibold text-gray-900 dark:text-white text-sm mb-3">{s.name}</h3>
+                <div class="flex flex-wrap gap-2">
+                  <a href={`${B}/solid/owr-logo-${s.slug}-1024.png`} download class="dl-chip">1024</a>
+                  <a href={`${B}/solid/owr-logo-${s.slug}-2048.png`} download class="dl-chip">2048</a>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5 mt-5">
+          <div class="rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden flex">
+            <img src={`${B}/icon/owr-app-icon-1024.png`} alt="Old World Rankings app icon" class="w-32 h-32 sm:w-40 sm:h-40 object-cover shrink-0" loading="lazy" />
+            <div class="p-4 bg-gray-50 dark:bg-gray-900 flex-1">
+              <h3 class="font-semibold text-gray-900 dark:text-white text-sm">App icon</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">The icon from the iOS and Android apps.</p>
+              <a href={`${B}/icon/owr-app-icon-1024.png`} download class="dl-chip">PNG 1024</a>
+            </div>
+          </div>
+          <div class="rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden flex">
+            <img src={`${B}/icon/owr-logo-classic-on-white-500.png`} alt="Old World Rankings classic logo with dice" class="w-32 h-32 sm:w-40 sm:h-40 object-cover shrink-0" loading="lazy" />
+            <div class="p-4 bg-gray-50 dark:bg-gray-900 flex-1">
+              <h3 class="font-semibold text-gray-900 dark:text-white text-sm">Classic logo with dice</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">The original artwork on white. Prefer the SVGs above for anything large.</p>
+              <a href={`${B}/icon/owr-logo-classic-on-white-500.png`} download class="dl-chip">PNG 500</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- On different backgrounds -->
+      <section class="mb-16">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Picking the right version</h2>
+        <p class="text-gray-600 dark:text-gray-400 mb-6">Dark logo on light backgrounds, white logo on dark backgrounds and photos.</p>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-5">
+          {backgrounds.map((b) => (
+            <figure>
+              <div
+                class:list={['relative rounded-xl aspect-[4/3] flex items-center justify-center overflow-hidden', b.border && 'border border-gray-200 dark:border-gray-800']}
+                style={b.style}
+              >
+                {b.photo && <div class="absolute inset-0 bg-black/45" />}
+                <img src={`${B}/svg/owr-logo-${b.logo}.svg`} alt="" class="relative w-28 h-28 sm:w-36 sm:h-36" loading="lazy" />
+              </div>
+              <figcaption class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                <span class="font-semibold text-gray-900 dark:text-white">{b.name}</span>, {b.logo === 'dark' ? 'dark' : 'white'} logo
+                {b.photo && ' (darken busy photos first)'}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <!-- Sizes -->
+      <section class="mb-16">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Sizes</h2>
+        <p class="text-gray-600 dark:text-gray-400 mb-6">
+          The words get hard to read below about 64 px wide on screen (20 mm in print). At smaller sizes, use the app icon instead.
+        </p>
+        <div class="rounded-xl bg-owr-black p-8 flex flex-wrap items-end gap-8">
+          {sizes.map((s) => (
+            <div class="flex flex-col items-center gap-2">
+              <img src={`${B}/svg/owr-logo-white.svg`} alt="" style={`width:${s}px;height:${s}px`} loading="lazy" />
+              <span class:list={['text-xs', s < 64 ? 'text-red-300' : 'text-gray-400']}>{s}px{s < 64 && ' (too small)'}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Colours -->
+      <section class="mb-16">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Colours</h2>
+        <p class="text-gray-600 dark:text-gray-400 mb-6">Click a swatch to copy its hex code.</p>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          {colours.map((c) => (
+            <button
+              type="button"
+              class="swatch text-left rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 hover:-translate-y-0.5 transition-transform"
+              data-hex={c.hex}
+            >
+              <div class="h-24 flex items-end p-3" style={`background:${c.hex};color:${c.text}`}>
+                <span class="swatch-label text-xs font-semibold opacity-80">Copy</span>
+              </div>
+              <div class="p-3 bg-gray-50 dark:bg-gray-900">
+                <div class="font-semibold text-sm text-gray-900 dark:text-white">{c.name}</div>
+                <div class="font-mono text-xs text-gray-700 dark:text-gray-300">{c.hex}</div>
+                <div class="text-xs text-gray-500 mt-1">{c.note}</div>
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <!-- Fonts -->
+      <section class="mb-16">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Fonts</h2>
+        <p class="text-gray-600 dark:text-gray-400 mb-6">Both are free on Google Fonts.</p>
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 rounded-xl border border-gray-200 dark:border-gray-800 p-6">
+            <div class="flex items-baseline justify-between gap-4 mb-1">
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white">Montserrat</h3>
+              <a href="https://fonts.google.com/specimen/Montserrat" target="_blank" rel="noopener noreferrer" class="dl-chip">Google Fonts</a>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">Everything: headings, body text, buttons. Headings in Bold or Black, body in Regular.</p>
+            <p class="text-5xl font-black text-gray-900 dark:text-white mb-4 leading-tight">Aa Bb Cc 123</p>
+            <div class="space-y-2">
+              {weights.map((w) => (
+                <p class="text-lg text-gray-800 dark:text-gray-200" style={`font-weight:${w.w}`}>
+                  <span class="inline-block w-28 text-xs font-mono text-gray-500" style="font-weight:400">{w.w} {w.label}</span>
+                  Rankings for Warhammer: The Old World
+                </p>
+              ))}
+            </div>
+          </div>
+          <div class="rounded-xl border border-gray-200 dark:border-gray-800 p-6">
+            <div class="flex items-baseline justify-between gap-4 mb-1">
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white">Permanent Marker</h3>
+              <a href="https://fonts.google.com/specimen/Permanent+Marker" target="_blank" rel="noopener noreferrer" class="dl-chip">Google Fonts</a>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">Accent only, for the odd handwritten callout. Never for body text.</p>
+            <p class="text-4xl text-owr-gold-dark dark:text-owr-gold" style="font-family:var(--font-handwriting)">Top 10 this season!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Usage -->
+      <section class="mb-16 grid md:grid-cols-2 gap-6">
+        <div class="rounded-xl bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-900 p-6">
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-3">Please do</h2>
+          <ul class="space-y-2 text-sm text-gray-700 dark:text-gray-300 list-disc pl-5">
+            <li>Leave clear space around the logo, at least the height of the word RANKINGS.</li>
+            <li>Use the SVG for print and anything large.</li>
+            <li>Link to <span class="font-semibold">oldworldrankings.com</span> wherever the logo appears online.</li>
+            <li>Call us Old World Rankings, or OWR for short.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 p-6">
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-3">Please don't</h2>
+          <ul class="space-y-2 text-sm text-gray-700 dark:text-gray-300 list-disc pl-5">
+            <li>Stretch, squash, rotate or crop the logo.</li>
+            <li>Recolour it, add shadows, outlines or gradients.</li>
+            <li>Put the dark logo on a dark background, or the white one on a light background.</li>
+            <li>Place it over a busy photo without darkening the image first.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="text-gray-600 dark:text-gray-400">
+        Need something that isn't here, like a different size or format? Email{' '}
+        <a href="mailto:sponsors@oldworldrankings.com" class="font-semibold text-gray-900 dark:text-owr-gold underline underline-offset-4">sponsors@oldworldrankings.com</a>.
+      </p>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .checker {
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+  }
+  .checker-light {
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(45deg, #eeeeee 25%, transparent 25%, transparent 75%, #eeeeee 75%),
+      linear-gradient(45deg, #eeeeee 25%, transparent 25%, transparent 75%, #eeeeee 75%);
+  }
+  .checker-dark {
+    background-color: #1c1c1c;
+    background-image:
+      linear-gradient(45deg, #2a2a2a 25%, transparent 25%, transparent 75%, #2a2a2a 75%),
+      linear-gradient(45deg, #2a2a2a 25%, transparent 25%, transparent 75%, #2a2a2a 75%);
+  }
+  .dl-chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.375rem;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #111827;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .dl-chip:hover {
+    border-color: #daa520;
+    background: #fef9e7;
+  }
+  :global(.dark) .dl-chip {
+    border-color: #374151;
+    background: #111827;
+    color: #f3f4f6;
+  }
+  :global(.dark) .dl-chip:hover {
+    border-color: #ffd700;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.swatch').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const hex = btn.dataset.hex ?? '';
+      const label = btn.querySelector('.swatch-label');
+      try {
+        await navigator.clipboard.writeText(hex);
+        if (label) label.textContent = 'Copied';
+      } catch {
+        if (label) label.textContent = hex;
+      }
+      setTimeout(() => {
+        if (label) label.textContent = 'Copy';
+      }, 1500);
+    });
+  });
+</script>

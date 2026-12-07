@@ -1,18 +1,13 @@
 ---
-import { Hammer, CalendarArrowUp, Landmark, Medal, Trophy, BarChart, ScrollText, Image, Smartphone } from '@lucide/astro';
+import { Hammer, CalendarArrowUp, Landmark, Medal, Trophy, BarChart, ScrollText, Image, Smartphone, Swords, Play, X } from '@lucide/astro';
 import GlobalSearch from '../GlobalSearch';
 import RegionBar from './RegionBar.astro';
 import RegionPanel from './RegionPanel.astro';
 import { APP_STORE_URL, PLAY_STORE_URL } from '../../lib/store-links';
+import { SCORER_VIDEO_URL, youtubeId } from '../../lib/youtube';
 
-interface Props {
-  // Sits under the Battle Scorer takeover, which clears the fixed nav itself and
-  // carries the store badges, so the app strip is left out.
-  belowTakeover?: boolean;
-}
-
-const { belowTakeover = false } = Astro.props;
 const APP_URL = import.meta.env.PUBLIC_APP_URL || 'https://oldworldrankings.com';
+const scorerVideoId = youtubeId(SCORER_VIDEO_URL);
 const heroImages = Array.from({ length: 16 }, (_, i) => `/images/landing/image${i + 1}.jpg`);
 
 const explore = [
@@ -24,7 +19,7 @@ const explore = [
 ];
 ---
 
-<section id="home-main" class:list={['relative bg-black scroll-mt-16', !belowTakeover && 'pt-16']}>
+<section class="relative bg-black pt-16">
   <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
     {heroImages.map((src, i) => (
       <img
@@ -73,27 +68,65 @@ const explore = [
           ))}
         </nav>
 
-        {!belowTakeover && <div id="app" class="scroll-mt-24 max-w-3xl flex flex-wrap items-center gap-3 sm:gap-4 rounded-xl border border-green-500/35 bg-white/5 backdrop-blur px-3.5 sm:px-4 py-3">
-          <span class="text-green-500 shrink-0"><Smartphone size={24} strokeWidth={2} /></span>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-2">
-              <span class="whitespace-nowrap font-bold text-sm sm:text-[15px] text-white">OWR is now an app</span>
-              <span class="shrink-0 whitespace-nowrap text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-green-500 text-green-950">OUT NOW</span>
+        {/* Two promos share one slot and swap every few seconds: Battle Scorer, then the app. */}
+        <div id="app" data-promos class="scroll-mt-24 max-w-3xl">
+          <div class="grid gap-2">
+            <div data-promo class="flex flex-wrap items-center gap-3 sm:gap-4 rounded-xl border border-owr-gold/40 bg-white/5 backdrop-blur px-3.5 sm:px-4 py-3">
+              <span class="text-owr-gold shrink-0"><Swords size={24} strokeWidth={2} /></span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="whitespace-nowrap font-bold text-sm sm:text-[15px] text-white">Battle Scorer</span>
+                  <span class="shrink-0 whitespace-nowrap text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-owr-gold text-gray-900">NEW</span>
+                </div>
+                <p class="text-xs sm:text-[13px] text-white/60 mt-0.5">Score any game turn by turn, with both armies, spells and Victory Points in one place. <a href="/battle-scorer/" class="font-semibold text-white/80 hover:text-owr-gold underline underline-offset-2">Learn more</a></p>
+              </div>
+              <div class="flex items-center gap-3 sm:gap-4">
+                {scorerVideoId && (
+                  <a data-scorer-watch href={`https://www.youtube.com/watch?v=${scorerVideoId}`} data-video-id={scorerVideoId} target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center gap-1.5 text-[13px] font-semibold text-white hover:text-owr-gold transition-colors">
+                    <Play size={14} strokeWidth={2.5} class="fill-current" /> Watch the video
+                  </a>
+                )}
+                <a href={`${APP_URL}/builder/games`} class="h-9 sm:h-10 flex items-center px-3.5 sm:px-4 rounded-lg bg-owr-gold hover:bg-owr-gold-dark text-gray-900 font-bold text-[13px] sm:text-sm transition-colors">Start a game</a>
+              </div>
             </div>
-            <p class="text-xs sm:text-[13px] text-white/60 mt-0.5">Pairings and notifications pushed to your phone, with scenarios and scoring built in.</p>
+
+            <div data-promo data-promo-app class="flex flex-wrap items-center gap-3 sm:gap-4 rounded-xl border border-green-500/35 bg-white/5 backdrop-blur px-3.5 sm:px-4 py-3">
+              <span class="text-green-500 shrink-0"><Smartphone size={24} strokeWidth={2} /></span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="whitespace-nowrap font-bold text-sm sm:text-[15px] text-white">OWR is now an app</span>
+                  <span class="shrink-0 whitespace-nowrap text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-green-500 text-green-950">OUT NOW</span>
+                </div>
+                <p class="text-xs sm:text-[13px] text-white/60 mt-0.5">Pairings and notifications pushed to your phone, with scenarios and scoring built in.</p>
+              </div>
+              <a id="app-install" href={APP_STORE_URL} class="sm:hidden h-9 flex items-center px-3.5 rounded-lg bg-green-500 text-green-950 font-bold text-[13px]">Install</a>
+              <div class="hidden sm:flex gap-2">
+                <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer"><img src="/images/store/app-store-badge.svg" alt="Download on the App Store" class="h-10 w-auto" /></a>
+                <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer"><img src="/images/store/google-play-badge.svg" alt="Get it on Google Play" class="h-10 w-auto" /></a>
+              </div>
+            </div>
           </div>
-          <a id="app-install" href={APP_STORE_URL} class="sm:hidden h-9 flex items-center px-3.5 rounded-lg bg-green-500 text-green-950 font-bold text-[13px]">Install</a>
-          <div class="hidden sm:flex gap-2">
-            <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer"><img src="/images/store/app-store-badge.svg" alt="Download on the App Store" class="h-10 w-auto" /></a>
-            <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer"><img src="/images/store/google-play-badge.svg" alt="Get it on Google Play" class="h-10 w-auto" /></a>
+
+          <div data-promo-dots class="mt-2 flex justify-center gap-1" hidden>
+            <button type="button" data-promo-dot class="group size-6 flex items-center justify-center" aria-label="Show Battle Scorer"><span class="block h-1.5 w-1.5 rounded-full bg-white/30 transition-all group-aria-[current=true]:w-5 group-aria-[current=true]:bg-owr-gold"></span></button>
+            <button type="button" data-promo-dot class="group size-6 flex items-center justify-center" aria-label="Show the mobile app"><span class="block h-1.5 w-1.5 rounded-full bg-white/30 transition-all group-aria-[current=true]:w-5 group-aria-[current=true]:bg-owr-gold"></span></button>
           </div>
-        </div>}
+        </div>
       </div>
 
       <RegionPanel />
     </div>
   </div>
 </section>
+
+{scorerVideoId && (
+  <dialog id="scorer-video" aria-label="Battle Scorer video" class="m-auto w-[min(92vw,1100px)] max-w-none bg-transparent p-0 backdrop:bg-black/85 backdrop:backdrop-blur-sm">
+    <div class="flex justify-end mb-2">
+      <button type="button" data-close class="size-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white" aria-label="Close video"><X size={22} strokeWidth={2.5} /></button>
+    </div>
+    <div data-frame class="aspect-video w-full overflow-hidden rounded-xl bg-black shadow-[0_30px_80px_rgba(0,0,0,0.8)]"></div>
+  </dialog>
+)}
 
 <script>
   import '../../scripts/home-region';
@@ -106,5 +139,67 @@ const explore = [
       current = (current + 1) % slides.length;
       slides[current].classList.replace('opacity-0', 'opacity-30');
     }, 8000);
+  }
+
+  // Promo slot. Without JS both promos stack; with it they share the slot and
+  // swap every 7 seconds. Hovering, focusing or picking a dot stops the swap,
+  // and so does a preference for less motion.
+  const promos = document.querySelector<HTMLElement>('[data-promos]');
+  if (promos) {
+    const items = [...promos.querySelectorAll<HTMLElement>('[data-promo]')];
+    const dots = [...promos.querySelectorAll<HTMLButtonElement>('[data-promo-dot]')];
+    let shown = -1;
+    let timer: number | undefined;
+    // A link to /#app lands on the app promo and stays there.
+    let pinned = location.hash === '#app';
+    items.forEach((el) => el.classList.add('col-start-1', 'row-start-1'));
+    const show = (i: number) => {
+      shown = i;
+      items.forEach((el, n) => {
+        el.classList.toggle('opacity-0', n !== i);
+        el.classList.toggle('pointer-events-none', n !== i);
+        el.inert = n !== i;
+      });
+      dots.forEach((d, n) => d.setAttribute('aria-current', String(n === i)));
+    };
+    const stop = () => { clearInterval(timer); timer = undefined; };
+    const start = () => {
+      if (timer || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      timer = window.setInterval(() => show((shown + 1) % items.length), 7000);
+    };
+    show(pinned ? items.findIndex((el) => 'promoApp' in el.dataset) : 0);
+    promos.querySelector<HTMLElement>('[data-promo-dots]')!.hidden = false;
+    // Fade between promos, but only once the first one is in place.
+    requestAnimationFrame(() => items.forEach((el) => el.classList.add('transition-opacity', 'duration-500')));
+    dots.forEach((d, n) => d.addEventListener('click', () => { stop(); pinned = true; show(n); }));
+    promos.addEventListener('mouseenter', stop);
+    promos.addEventListener('focusin', stop);
+    promos.addEventListener('mouseleave', () => { if (!pinned) start(); });
+    promos.addEventListener('focusout', () => { if (!pinned) start(); });
+    if (!pinned) start();
+  }
+
+  // "Watch the video" opens the YouTube promo with sound in a lightbox. The
+  // iframe is only created on open and removed on close, so nothing loads from
+  // YouTube until someone asks for it, and closing stops playback. Without JS
+  // the button is a plain link to YouTube.
+  const dialog = document.getElementById('scorer-video') as HTMLDialogElement | null;
+  const frame = dialog?.querySelector<HTMLElement>('[data-frame]');
+  if (dialog && frame && typeof dialog.showModal === 'function') {
+    document.querySelectorAll<HTMLAnchorElement>('[data-scorer-watch]').forEach((watch) => watch.addEventListener('click', (e) => {
+      e.preventDefault();
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${watch.dataset.videoId}?autoplay=1&rel=0&playsinline=1`;
+      iframe.title = 'Battle Scorer video';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.className = 'w-full h-full';
+      frame.replaceChildren(iframe);
+      dialog.showModal();
+    }));
+    dialog.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
+    // A click on the backdrop lands on the dialog itself.
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => frame.replaceChildren());
   }
 </script>

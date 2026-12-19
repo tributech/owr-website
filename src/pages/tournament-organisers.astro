@@ -26,6 +26,7 @@ const galleryPhotos = [
 
 // Pro is extra for TOs who want more; hosting itself is free. Taken from the Pro list on /pricing.
 const proExtras = [
+  { title: 'Live Round Draw', description: 'Reveal round 1 on the Battle Board one table at a time, while the room votes.', href: '/live-round-draw/' },
   { title: 'Tournament Pack AI Assist', description: 'Upload your player pack and your event details are filled in for you.' },
   { title: 'Email Communication', description: 'Email your attendees from OWR, and their replies come back to you.' },
   { title: 'Private Tournaments', description: 'Run an event that is only for the players you invite.' },
@@ -108,6 +109,19 @@ const sections: FeatureSection[] = [
     alt: 'The Battle Board showing the round timer and the scenario for round 1',
     wide: true,
     link: { label: 'Help: The Battle Board', href: `${HELP}the-battle-board-venue-screen` },
+  },
+  {
+    pill: 'Pro: Live Round Draw',
+    title: 'Draw Round 1 Live on the Battle Board',
+    body: 'Reveal round 1 one table at a time on the venue screen and your stream, with both players and their lists. The room scans a QR code to pick the winners and react to each list.',
+    points: [
+      ['Run it from the Battle Board tab', 'reveal, jump to a table or show all pairings'],
+      ['Crowd voting', 'with a final tally after the last table'],
+    ],
+    image: '/images/live-round-draw/board-match-dark.webp',
+    alt: 'Table 6 revealed in the live round 1 draw, with the scan to vote QR code and the crowd split 21% to 79%',
+    wide: true,
+    link: { label: 'See the Live Round Draw', href: '/live-round-draw/' },
   },
 ];
 
@@ -260,7 +274,12 @@ const quotes = [
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {proExtras.map((extra) => (
+          {proExtras.map((extra) => extra.href ? (
+            <a href={extra.href} class="block p-6 rounded-xl border border-owr-gold/40 bg-white dark:bg-gray-900 hover:border-owr-gold transition-colors">
+              <h3 class="font-semibold text-gray-900 dark:text-white mb-2">{extra.title} <span class="text-owr-gold-dark dark:text-owr-gold">&rarr;</span></h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{extra.description}</p>
+            </a>
+          ) : (
             <div class="p-6 rounded-xl border border-gray-200 bg-white dark:bg-gray-900 dark:border-gray-700">
               <h3 class="font-semibold text-gray-900 dark:text-white mb-2">{extra.title}</h3>
               <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{extra.description}</p>

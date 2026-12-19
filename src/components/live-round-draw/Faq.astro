@@ -1,0 +1,28 @@
+---
+import { faqs } from '../../lib/live-round-draw';
+
+interface Props {
+  tone?: 'white' | 'gray';
+}
+
+const { tone = 'white' } = Astro.props;
+---
+
+<section class:list={['py-16 sm:py-24 scroll-mt-20', tone === 'white' ? 'bg-white dark:bg-gray-900' : 'bg-gray-50 dark:bg-gray-800']} id="faq">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-10 text-center">Questions TOs Ask</h2>
+    <div class="divide-y divide-gray-200 dark:divide-gray-700 border-y border-gray-200 dark:border-gray-700">
+      {faqs.map((f) => (
+        <details class="group py-5">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-gray-900 dark:text-white">
+            {f.q}
+            <svg class="h-5 w-5 shrink-0 text-owr-gold-dark dark:text-owr-gold transition-transform group-open:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-gray-600 dark:text-gray-400 leading-relaxed">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

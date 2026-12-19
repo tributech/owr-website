@@ -1,0 +1,23 @@
+---
+// Preview-only switcher between the Live Round Draw page variants (OWR-1301).
+// The b and c variants are noindex and kept out of the sitemap.
+interface Props {
+  current: 'a' | 'b' | 'c';
+}
+
+const { current } = Astro.props;
+const variants = [
+  { id: 'a', label: 'A: Broadcast', href: '/live-round-draw/' },
+  { id: 'b', label: 'B: Crowd first', href: '/live-round-draw/b/' },
+  { id: 'c', label: 'C: Cinematic', href: '/live-round-draw/c/' },
+];
+---
+
+<div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 p-1 rounded-full bg-gray-900/90 border border-white/15 shadow-xl backdrop-blur text-xs">
+  <span class="px-2 text-gray-400 font-medium hidden sm:inline">Preview</span>
+  {variants.map((v) => (
+    <a href={v.href} class:list={['px-3 py-1.5 rounded-full font-semibold whitespace-nowrap', v.id === current ? 'bg-owr-gold text-gray-900' : 'text-gray-200 hover:bg-white/10']}>
+      {v.label}
+    </a>
+  ))}
+</div>

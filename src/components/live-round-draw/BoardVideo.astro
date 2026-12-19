@@ -1,0 +1,48 @@
+---
+// The real Battle Board round draw, recorded at 1920x1080 and looped. Muted, so browsers
+// allow autoplay; paused for people who ask for reduced motion.
+import { media, videoAlt } from '../../lib/live-round-draw';
+
+interface Props {
+  frame?: 'screen' | 'bare';
+  live?: boolean;
+  class?: string;
+}
+
+const { frame = 'screen', live = true, class: className } = Astro.props;
+---
+
+<div class:list={['relative', className]}>
+  <div class:list={[frame === 'screen' ? 'rounded-xl sm:rounded-2xl border-[5px] sm:border-[8px] border-gray-700 bg-black shadow-2xl shadow-black/60 overflow-hidden' : 'overflow-hidden']}>
+    <video
+      class="block w-full h-auto aspect-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster={media.poster}
+      aria-label={videoAlt}
+      data-lrd-video
+    >
+      <source src={media.videoWebm} type="video/webm" />
+      <source src={media.videoMp4} type="video/mp4" />
+    </video>
+  </div>
+  {live && (
+    <span class="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-600 text-white text-xs font-bold tracking-wider shadow">
+      <span class="h-2 w-2 rounded-full bg-white animate-pulse"></span>
+      LIVE
+    </span>
+  )}
+</div>
+
+<script>
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('[data-lrd-video]').forEach((v) => {
+      v.removeAttribute('autoplay');
+      v.pause();
+      v.controls = true;
+    });
+  }
+</script>

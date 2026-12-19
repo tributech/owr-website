@@ -1,0 +1,112 @@
+---
+// Variant A, "Broadcast": the canonical Live Round Draw page (OWR-1301).
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import FeatureRows from '../../components/FeatureRows.astro';
+import BoardVideo from '../../components/live-round-draw/BoardVideo.astro';
+import Faq from '../../components/live-round-draw/Faq.astro';
+import FinalCta from '../../components/live-round-draw/FinalCta.astro';
+import VariantSwitcher from '../../components/live-round-draw/VariantSwitcher.astro';
+import { media, pageDescription, pageTitle, scenes, sections, steps } from '../../lib/live-round-draw';
+
+const APP_URL = import.meta.env.PUBLIC_APP_URL || 'https://oldworldrankings.com';
+// Netlify sets CONTEXT; the variant switcher only shows outside production.
+const isPreview = process.env.CONTEXT !== 'production';
+const strip = scenes.filter((s) => s.id !== 'vote' && s.id !== 'reveal');
+---
+
+<Layout title={pageTitle} description={pageDescription} ogImage={media.og}>
+  <Nav />
+
+  <main>
+    <!-- HERO - copy on the left, the real board draw playing on the right -->
+    <section class="relative pt-24 pb-14 sm:pt-36 sm:pb-24 overflow-hidden bg-gray-900">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_40%,rgba(255,215,0,0.12),transparent_60%)]" aria-hidden="true"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:grid lg:grid-cols-12 lg:gap-12 items-center">
+        <div class="lg:col-span-5 text-center lg:text-left mb-10 lg:mb-0">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-sm font-medium mb-6">
+            Live Round Draw
+            <span class="px-1.5 py-0.5 rounded bg-owr-gold text-gray-900 text-[11px] font-bold leading-none">PRO</span>
+          </span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 sm:mb-6">
+            Draw Round 1 Live, One Table at a Time
+          </h1>
+          <p class="text-base sm:text-lg text-gray-300 mb-6 sm:mb-8 max-w-xl mx-auto lg:mx-0">
+            Reveal your pairings on the Battle Board at the venue and on your stream, with both players and their lists on screen. Everyone watching votes on who wins from their phone.
+          </p>
+          <div class="flex flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
+            <a href={`${APP_URL}/host`} class="flex-1 sm:flex-none px-6 sm:px-8 py-3 bg-owr-gold text-gray-900 font-semibold rounded-lg hover:bg-owr-gold-dark transition-colors text-center">
+              Host your event
+            </a>
+            <a href="/pricing/" class="flex-1 sm:flex-none px-6 sm:px-8 py-3 border border-white/30 text-white font-medium rounded-lg hover:bg-white/10 transition-colors text-center">
+              See Pro
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <BoardVideo />
+          <p class="mt-4 text-center text-sm text-gray-400">The real Battle Board, with a demo event.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT RUNS -->
+    <section class="py-16 sm:py-20 bg-white dark:bg-gray-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4">
+            From Title Card to Published Pairings
+          </h2>
+          <p class="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
+            Start the draw from the Battle Board tab, reveal each table while the room watches, then publish round 1 to the Battle Hub as usual.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between max-w-xs sm:max-w-2xl mx-auto px-2 sm:px-0">
+          {steps.map((step, i) => (
+            <div class="flex items-center flex-1 last:flex-none">
+              <div class="flex flex-col items-center">
+                <div class="w-10 h-10 rounded-full bg-owr-gold text-gray-900 font-bold text-sm flex items-center justify-center shrink-0">
+                  {step.number}
+                </div>
+                <span class="text-xs font-medium text-gray-600 dark:text-gray-400 mt-2 whitespace-nowrap">{step.label}</span>
+              </div>
+              {i < steps.length - 1 && (
+                <div class="flex-1 h-0.5 bg-owr-gold/30 mx-2 sm:mx-4 mb-6 min-w-4"></div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <FeatureRows sections={sections} />
+
+    <!-- SCENES STRIP -->
+    <section class="py-16 sm:py-20 bg-white dark:bg-gray-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-10 text-center">
+          Every Scene of the Show
+        </h2>
+        <div class="grid sm:grid-cols-3 gap-6 sm:gap-8">
+          {strip.map((s) => (
+            <figure>
+              <img src={s.image} alt={s.alt} width="1600" height="900" loading="lazy" class="w-full h-auto rounded-lg border-4 border-gray-800 dark:border-gray-700 shadow-lg" />
+              <figcaption class="mt-3 text-sm text-gray-600 dark:text-gray-400 text-center"><strong class="text-gray-900 dark:text-white">{s.label}.</strong> {s.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Faq tone="gray" />
+
+    <FinalCta />
+  </main>
+
+  <Footer />
+
+  {isPreview && <VariantSwitcher current="a" />}
+</Layout>

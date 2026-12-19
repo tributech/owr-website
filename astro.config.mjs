@@ -13,7 +13,9 @@ export default defineConfig({
         !page.includes('/sponsor-deck') &&
         !page.includes('/sponsor-contract') &&
         !page.includes('/brand/') &&
-        !page.includes('/become-a-tester'),
+        !page.includes('/become-a-tester') &&
+        !page.includes('/live-round-draw/b/') &&
+        !page.includes('/live-round-draw/c/'),
     }),
   ],
   vite: {

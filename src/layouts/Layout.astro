@@ -62,6 +62,19 @@ const ogImageUrl = ogImagePath.startsWith('http')
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
+    <script is:inline>
+      const christmasEnds = new Date(2027, 0, 7)
+      function updateFavicons() {
+        const active = new Date() < christmasEnds
+        document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(icon => {
+          const filename = icon.href.split('/').pop()
+          icon.href = active ? `/christmas/${filename}` : `/${filename}`
+        })
+        if (active) setTimeout(updateFavicons, Math.min(christmasEnds - Date.now(), 2147483647))
+      }
+      updateFavicons()
+    </script>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

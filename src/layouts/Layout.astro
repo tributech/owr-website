@@ -62,6 +62,19 @@ const ogImageUrl = ogImagePath.startsWith('http')
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
+    <script>
+      import { publicApiFetch } from '../lib/api'
+      import { refreshFavicons } from '../lib/favicons'
+
+      const icons = document.querySelectorAll<HTMLLinkElement>('link[rel="icon"], link[rel="apple-touch-icon"]')
+      const refresh = () => {
+        if (!document.hidden) void refreshFavicons(icons, () => publicApiFetch('/api/v1/landing/theme'))
+      }
+      refresh()
+      window.setInterval(refresh, 120_000)
+      document.addEventListener('visibilitychange', refresh)
+    </script>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -1,0 +1,20 @@
+---
+import { HOLIDAY_HAT } from '../lib/holiday-hat';
+
+interface Props {
+  class?: string;
+}
+
+const { class: imageClass } = Astro.props;
+---
+
+<span class="relative block w-10 h-10 shrink-0">
+  <img src="/images/owr_logo_white.png" alt="Old World Rankings" class:list={['w-10 h-10', imageClass]} />
+  {HOLIDAY_HAT !== 'none' && (
+    <img
+      src={`/${HOLIDAY_HAT}/hat.svg`}
+      alt=""
+      class="absolute pointer-events-none max-w-none w-[55%] aspect-[5/4] object-contain -top-[9%] -left-[12%]"
+    />
+  )}
+</span>

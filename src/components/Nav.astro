@@ -6,6 +6,7 @@ import {
   CircleHelp, Sun, Moon, Menu, X as CloseIcon,
   ChevronDown, User, Settings, Info, CalendarHeart, Swords,
 } from '@lucide/astro';
+import HolidayLogo from './HolidayLogo.astro';
 
 interface Props {
   transparent?: boolean;
@@ -74,14 +75,7 @@ const mobileLinks = [...coreLinks, ...megaMenus.flatMap(m => m.sections.flatMap(
     <div class="flex items-center justify-between gap-6 h-16">
       <!-- Logo -->
       <a href="/" class="flex items-center gap-3 shrink-0">
-        <img
-          src="/images/owr_logo_white.png"
-          alt="Old World Rankings"
-          class:list={[
-            'w-10 h-10',
-            transparent ? '' : 'invert dark:invert-0',
-          ]}
-        />
+        <HolidayLogo class={transparent ? '' : 'invert dark:invert-0'} />
         <span
           class:list={[
             'font-semibold whitespace-nowrap hidden sm:block',

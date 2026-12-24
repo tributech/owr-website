@@ -1,4 +1,5 @@
 ---
+import HolidayLogo from './HolidayLogo.astro';
 import { APP_STORE_URL, PLAY_STORE_URL } from '../lib/store-links';
 
 const APP_URL = import.meta.env.PUBLIC_APP_URL || 'https://oldworldrankings.com';
@@ -44,7 +45,7 @@ const legalLinks = [
       <!-- Brand -->
       <div class="col-span-2">
         <a href="/" class="flex items-center gap-3 mb-4">
-          <img src="/images/owr_logo_white.png" alt="Old World Rankings" class="w-10 h-10" />
+          <HolidayLogo />
           <span class="font-semibold text-white">OWR</span>
         </a>
         <p class="text-sm text-gray-400 mb-4">

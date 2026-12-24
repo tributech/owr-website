@@ -1,6 +1,7 @@
 ---
 import CookieConsent from '../components/CookieConsent.astro';
 import BansheeWidget from '../components/BansheeWidget.astro';
+import { HOLIDAY_HAT } from '../lib/holiday-hat';
 
 interface Props {
   title: string;
@@ -10,6 +11,7 @@ interface Props {
 }
 
 const gaId = import.meta.env.PUBLIC_GA_ID;
+const iconFolder = HOLIDAY_HAT === 'none' ? '' : `/${HOLIDAY_HAT}`;
 const {
   title,
   description = 'The complete companion for Warhammer: The Old World. Rankings, tournaments, army lists, galleries and more.',
@@ -57,23 +59,10 @@ const ogImageUrl = ogImagePath.startsWith('http')
     <meta name="apple-itunes-app" content="app-id=6757371153" />
 
     <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-    <script>
-      import { publicApiFetch } from '../lib/api'
-      import { refreshFavicons } from '../lib/favicons'
-
-      const icons = document.querySelectorAll<HTMLLinkElement>('link[rel="icon"], link[rel="apple-touch-icon"]')
-      const refresh = () => {
-        if (!document.hidden) void refreshFavicons(icons, () => publicApiFetch('/api/v1/landing/theme'))
-      }
-      refresh()
-      window.setInterval(refresh, 120_000)
-      document.addEventListener('visibilitychange', refresh)
-    </script>
+    <link rel="icon" href={`${iconFolder}/favicon.ico`} sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${iconFolder}/favicon-32x32.png`} />
+    <link rel="icon" type="image/png" sizes="16x16" href={`${iconFolder}/favicon-16x16.png`} />
+    <link rel="apple-touch-icon" href={`${iconFolder}/apple-touch-icon.png`} />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

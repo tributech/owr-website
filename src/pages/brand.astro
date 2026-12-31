@@ -7,26 +7,28 @@ import Footer from '../components/Footer.astro';
 
 const B = '/brand';
 
-const transparent = [
+// Every file comes twice: transparent, and on solid black or white. The switch swaps the links.
+const downloads = (logo: string, background: string) =>
+  [undefined, 256, 512, 1024, 2048].map((w) => ({
+    label: w ? `PNG ${w}` : 'SVG',
+    href: w ? `${B}/png/owr-logo-${logo}-${w}.png` : `${B}/svg/owr-logo-${logo}.svg`,
+    solid: `${B}/solid/owr-logo-${logo}-on-${background}${w ? `-${w}.png` : '.svg'}`,
+  }));
+
+const logos = [
   {
-    name: 'White logo',
-    use: 'For dark backgrounds and photos.',
+    name: 'For dark backgrounds',
+    use: 'The white logo. Use it on photos too.',
     preview: `${B}/svg/owr-logo-white.svg`,
     dark: true,
-    files: [
-      { label: 'SVG', href: `${B}/svg/owr-logo-white.svg` },
-      ...[256, 512, 1024, 2048].map((w) => ({ label: `PNG ${w}`, href: `${B}/png/owr-logo-white-${w}.png` })),
-    ],
+    files: downloads('white', 'black'),
   },
   {
-    name: 'Dark logo',
-    use: 'For white and light backgrounds.',
+    name: 'For light backgrounds',
+    use: 'The black logo.',
     preview: `${B}/svg/owr-logo-dark.svg`,
     dark: false,
-    files: [
-      { label: 'SVG', href: `${B}/svg/owr-logo-dark.svg` },
-      ...[256, 512, 1024, 2048].map((w) => ({ label: `PNG ${w}`, href: `${B}/png/owr-logo-dark-${w}.png` })),
-    ],
+    files: downloads('dark', 'white'),
   },
 ];
 
@@ -91,26 +93,37 @@ const weights = [
           class="inline-flex items-center gap-2 shrink-0 rounded-md bg-owr-gold px-6 py-3 font-bold text-owr-black shadow-[0_0_20px_rgba(255,215,0,0.35)] hover:bg-owr-gold-dark transition-colors"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" /></svg>
-          Download full kit (.zip, 2.7 MB)
+          Download full kit (.zip, 2.9 MB)
         </a>
       </header>
 
-      <!-- Transparent logos -->
+      <!-- Logos -->
       <section class="mb-16">
-        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Logo, transparent background</h2>
-        <p class="text-gray-600 dark:text-gray-400 mb-6">Use these wherever you can. SVG scales to any size; PNGs come in four widths.</p>
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Logo</h2>
+        <p class="text-gray-600 dark:text-gray-400 mb-5">
+          Use the SVG when you can, because it stays sharp at any size. Turn off the transparent background to get the logo
+          on solid black or white.
+        </p>
+        <label class="mb-6 inline-flex min-h-11 cursor-pointer items-center gap-3 font-bold text-gray-900 dark:text-white">
+          <input id="transparent" type="checkbox" role="switch" checked autocomplete="off" class="peer sr-only" />
+          <span
+            aria-hidden="true"
+            class="relative h-7 w-12 rounded-full bg-gray-400 dark:bg-gray-600 transition-colors peer-checked:bg-owr-gold-dark dark:peer-checked:bg-owr-gold-dark peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-owr-gold-dark after:absolute after:top-1 after:left-1 after:size-5 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5"
+          ></span>
+          Transparent background
+        </label>
         <div class="grid md:grid-cols-2 gap-6">
-          {transparent.map((l) => (
+          {logos.map((l) => (
             <div class="rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
               <div class:list={['checker flex items-center justify-center p-10', l.dark ? 'checker-dark' : 'checker-light']}>
-                <img src={l.preview} alt={`Old World Rankings ${l.name.toLowerCase()}`} class="w-56 h-56" />
+                <img src={l.preview} alt={`Old World Rankings logo ${l.name.toLowerCase()}`} class="w-56 h-56" />
               </div>
               <div class="p-5 bg-gray-50 dark:bg-gray-900">
                 <h3 class="font-bold text-gray-900 dark:text-white">{l.name}</h3>
                 <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">{l.use}</p>
                 <div class="flex flex-wrap gap-2">
                   {l.files.map((f) => (
-                    <a href={f.href} download class="dl-chip">{f.label}</a>
+                    <a href={f.href} data-solid={f.solid} download class="dl-chip">{f.label}</a>
                   ))}
                 </div>
               </div>
@@ -121,7 +134,7 @@ const weights = [
 
       <!-- Solid backgrounds -->
       <section class="mb-16">
-        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Logo on a solid background</h2>
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">More solid backgrounds</h2>
         <p class="text-gray-600 dark:text-gray-400 mb-6">Square, ready to drop into a slide, a social post or a profile picture slot.</p>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
           {solid.map((s) => (
@@ -302,6 +315,9 @@ const weights = [
       linear-gradient(45deg, #2a2a2a 25%, transparent 25%, transparent 75%, #2a2a2a 75%),
       linear-gradient(45deg, #2a2a2a 25%, transparent 25%, transparent 75%, #2a2a2a 75%);
   }
+  :global(html[data-solid-logos]) .checker {
+    background-image: none;
+  }
   .dl-chip {
     display: inline-flex;
     align-items: center;
@@ -329,6 +345,16 @@ const weights = [
 </style>
 
 <script>
+  const transparent = document.querySelector<HTMLInputElement>('#transparent')!;
+  const links = document.querySelectorAll<HTMLAnchorElement>('a[data-solid]');
+  const clear = new Map([...links].map((link) => [link, link.href]));
+  const swapLinks = () => {
+    document.documentElement.toggleAttribute('data-solid-logos', !transparent.checked);
+    links.forEach((link) => (link.href = transparent.checked ? clear.get(link)! : link.dataset.solid!));
+  };
+  transparent.addEventListener('change', swapLinks);
+  swapLinks(); // Some browsers bring back the last choice on reload.
+
   document.querySelectorAll<HTMLButtonElement>('.swatch').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const hex = btn.dataset.hex ?? '';

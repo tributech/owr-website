@@ -561,6 +561,25 @@ function renderTextEmbed(node) {
   return null;
 }
 
+// Gmail cuts an email off at about 102 KB, which hides the end of the issue and
+// the unsubscribe link. Every section compiles to roughly 1 KB of table markup,
+// so neighbouring plain text blocks share one section instead of one each.
+function mergeTextSections(mjml) {
+  const open = `<mj-section padding="0 ${GUTTER}" background-color="#ffffff">\n  <mj-column>\n`;
+  const close = '\n  </mj-column>\n</mj-section>';
+  const isText = (s) => s.startsWith(open) && s.trimEnd().endsWith(close);
+  const out = [];
+  for (const section of mjml.split(/(?=<mj-section )/)) {
+    const prev = out[out.length - 1];
+    if (prev && isText(prev) && isText(section)) {
+      out[out.length - 1] = `${prev.trimEnd().slice(0, -close.length)}\n${section.slice(open.length)}`;
+    } else {
+      out.push(section);
+    }
+  }
+  return out.join('');
+}
+
 // --- Output ---
 //
 // Header (title, preheader, feature image) is NOT prepended to the MJML body.
@@ -627,7 +646,7 @@ if (untrackedBases.length) {
 
 const outDir = resolve(here, 'out');
 await mkdir(outDir, { recursive: true });
-mjmlBody = tightenGutters(mjmlBody);
+mjmlBody = mergeTextSections(tightenGutters(mjmlBody));
 await writeFile(resolve(outDir, `${slug}.mjml`), mjmlBody);
 await writeFile(resolve(outDir, `${slug}.txt`), textBody);
 await writeFile(resolve(outDir, `${slug}.json`), JSON.stringify(sidecar, null, 2));
